@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "universal point sets",
+      "id": "order",
+      "lean_fragment": "universal45 n P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2^{O(\\sqrt{\\log n})}",
+      "id": "rate",
+      "lean_fragment": "Real.exp (C * Real.sqrt (Real.log (n : ℝ)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c4737e4f57dbff73d086027d7b180864b989c0c3",
+  "reading": {
+    "en": {
+      "contribution": "The explicit error term controls how rapidly the exponent approaches one.",
+      "credit": "Taylor Gordon proves this bound by representing ordered forests with layered intervals and applying the superpattern reduction.",
+      "motivation": "Long chains can use concentric intervals. Subtrees with fewer vertices fit beside them, limiting the number of candidate positions.",
+      "statement": "There is a real $C>0$ such that every integer $n\\ge1$ has a universal set of size at most $n\\exp(C\\sqrt{\\log n})$.",
+      "title": "Almost linear universal sets for planar graphs"
+    },
+    "zh": {
+      "contribution": "显式误差项给出了指数趋近于一的速度。",
+      "credit": "Taylor Gordon 用分层区间表示有序森林，再用超模式归约证明这条上界。",
+      "motivation": "长链可以使用同心区间，较小的子树排在旁边，从而限制所需候选位置的数量。",
+      "statement": "存在实数 $C>0$，使每个整数 $n\\ge1$ 都有对该阶通用的点集，大小至多为 $n\\exp(C\\sqrt{\\log n})$。",
+      "title": "平面图的近线性通用点集"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-162240-84EA-AlmostLinearUniversalSetsForPlanarGraphs",
+  "review_scope": {
+    "boundary_cases": "One point works at order one where the logarithm vanishes. For each remaining exceptional order increase the constant, since its logarithm is positive.",
+    "correspondence": {
+      "conclusion": "There is a real $C>0$ such that every integer $n\\ge1$ has a universal set of size at most $n\\exp(C\\sqrt{\\log n})$.",
+      "correspondence": "One positive constant works simultaneously at all positive orders. The square root multiplies that constant inside the exponent.",
+      "definitions": "Use labels in Fin n. Adjacent pairs are unordered. Closed segments for distinct edges may meet only at images of common labels. The additional vertex test also covers isolated vertices. By Fáry’s theorem planarity of simple graphs is equivalent to admitting such a drawing with unrestricted coordinates. ",
+      "hypotheses": "A universal set for order $n$ is a finite set in the real plane on which every simple planar graph on $n$ vertices admits an injective straight-line drawing. Edges meet only at common endpoints. No other vertex lies on an edge. The subset and labeling may depend on the graph.",
+      "reviewer": "site-review-CsgkfErEhzrvhj-OoY1Abw0-5D4bJGtrOmY-XtGkDTo",
+      "scope": "Natural logarithms and the real exponential absorb a change of base in the constant. Only cardinality is bounded. No coordinate size or running time bound is required.",
+      "source_statement": "There is a real $C>0$ such that every integer $n\\ge1$ has a universal set of size at most $n\\exp(C\\sqrt{\\log n})$."
+    },
+    "dependencies": "Finite graphs, finite sets, cardinalities and closed segments in the real plane. Real logarithm, square root and exponential.",
+    "domains": "Natural orders, finite simple graphs with labeled vertices and finite sets in the real Euclidean plane. ",
+    "nonvacuity": "An edgeless graph is planar at every order. A triangle needs three noncollinear points. For a fixed order, take one drawing per labeled planar graph. The finite union of their vertex sets is universal.",
+    "preparer": "site-publication-c4737e4f57dbff73d086027d7b180864b989c0c3",
+    "reviewer": "site-review-CsgkfErEhzrvhj-OoY1Abw0-5D4bJGtrOmY-XtGkDTo",
+    "source_sha256": "f1873228169ae6df9e5e25d859901c6f058605a6897f8c600b823a728d75c81c",
+    "target_digest": "1bde9ba07b3dc23310bd1773b4db213bb3030d8410e53520d5553bd32b60ce1e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Taylor Gordon"
+    ],
+    "locator": "Problem 45, Partial results, layered interval bound",
+    "path": "README.md",
+    "prior_credit": "Taylor Gordon proves this bound by representing ordered forests with layered intervals and applying the superpattern reduction.",
+    "revision": "c4737e4f57dbff73d086027d7b180864b989c0c3",
+    "sha256": "f1873228169ae6df9e5e25d859901c6f058605a6897f8c600b823a728d75c81c"
+  },
+  "source_digest": "f1873228169ae6df9e5e25d859901c6f058605a6897f8c600b823a728d75c81c",
+  "sources": {
+    "README.md": {
+      "sha256": "f1873228169ae6df9e5e25d859901c6f058605a6897f8c600b823a728d75c81c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Analysis.Convex.Segment\nimport Mathlib.Combinatorics.SimpleGraph.Basic\n\nabbrev Pt45 := EuclideanSpace ℝ (Fin 2)\n\ndef Drawing45 {n : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Pt45) : Prop :=\n  Function.Injective p ∧\n    ∀ u v x y, G.Adj u v → G.Adj x y → s(u,v) ≠ s(x,y) →\n      segment ℝ (p u) (p v) ∩ segment ℝ (p x) (p y) ⊆\n        p '' (({u,v} : Set (Fin n)) ∩ {x,y})\n\ndef Strict45 {n : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Pt45) : Prop :=\n  Drawing45 G p ∧ ∀ u v, G.Adj u v → ∀ w, p w ∈ segment ℝ (p u) (p v) → w = u ∨ w = v\n\ndef planar45 {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ p, Strict45 G p\n\ndef universal45 (n : ℕ) (P : Finset Pt45) : Prop :=\n  ∀ G : SimpleGraph (Fin n), planar45 G →\n    ∃ p, Strict45 G p ∧ ∀ i, p i ∈ P\n\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 1 ≤ n →\n    ∃ P : Finset Pt45, universal45 n P ∧\n      (P.card : ℝ) ≤ (n : ℝ) * Real.exp (C * Real.sqrt (Real.log (n : ℝ)))",
+    "state": "preparing",
+    "target_digest": "1bde9ba07b3dc23310bd1773b4db213bb3030d8410e53520d5553bd32b60ce1e"
+  },
+  "target_id": "proposition"
+}

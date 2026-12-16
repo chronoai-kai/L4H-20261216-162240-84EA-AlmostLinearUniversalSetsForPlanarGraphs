@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "一阶时自然对数为零且 exp 取一，独立单点集合正好达到该上界。",
+      "clause": "order",
+      "conclusion": "对每个正阶选独立的有限点集，再对同阶任意平面图选严格直线嵌入。 这项检查对应完整命题中相应的存在性、上界或下界。",
+      "definitions": "逐项核对有限点、严格直线绘制、相交条件及此子句专用构造。对每个正阶选独立的有限点集，再对同阶任意平面图选严格直线嵌入。",
+      "dependencies": "采用 Gordon 的分层区间及其排列到点集归约，固定指数损失的形式化不能替代。",
+      "hypotheses": "逐项检查适用的阶范围及图类，使用题面中的简单平面图或指定子类。一阶时自然对数为零且 exp 取一，独立单点集合正好达到该上界。",
+      "nonvacuity": "一阶时自然对数为零且 exp 取一，独立单点集合正好达到该上界。 对一般阶使用题面规定的实际图和有限点集。",
+      "quantifiers": "对每个正阶选独立的有限点集，再对同阶任意平面图选严格直线嵌入。",
+      "scope_and_credit": "第37至39行和 Gordon arXiv:2609.10916v1 第2页定理1支持任意正阶的近线性上界。调整指数常数可以吸收换底及有限多阶，一阶的上界为一点，由一个点满足。固定 optimized_sequence 的指数损失依赖 ε，它的形式和强度有别于这里的平方根对数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一阶时自然对数为零且 exp 取一，独立单点集合正好达到该上界。",
+      "clause": "rate",
+      "conclusion": "统一常数位于自然对数的平方根内层乘积之外，最终指数作用于常数乘平方根。 这项检查对应完整命题中相应的存在性、上界或下界。",
+      "definitions": "逐项核对有限点、严格直线绘制、相交条件及此子句专用构造。统一常数位于自然对数的平方根内层乘积之外，最终指数作用于常数乘平方根。",
+      "dependencies": "采用 Gordon 的分层区间及其排列到点集归约，固定指数损失的形式化不能替代。",
+      "hypotheses": "逐项检查适用的阶范围及图类，使用题面中的简单平面图或指定子类。一阶时自然对数为零且 exp 取一，独立单点集合正好达到该上界。",
+      "nonvacuity": "一阶时自然对数为零且 exp 取一，独立单点集合正好达到该上界。 对一般阶使用题面规定的实际图和有限点集。",
+      "quantifiers": "统一常数位于自然对数的平方根内层乘积之外，最终指数作用于常数乘平方根。",
+      "scope_and_credit": "第37至39行和 Gordon arXiv:2609.10916v1 第2页定理1支持任意正阶的近线性上界。调整指数常数可以吸收换底及有限多阶，一阶的上界为一点，由一个点满足。固定 optimized_sequence 的指数损失依赖 ε，它的形式和强度有别于这里的平方根对数。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "adf921e6ab546b378c195b2f971f4f37ad5e54786228e8caec62555d6dfc3f5b",
+  "repository": "lean4human/L4H-20261216-162240-84EA-AlmostLinearUniversalSetsForPlanarGraphs",
+  "reviewer_operation": "site-review-CsgkfErEhzrvhj-OoY1Abw0-5D4bJGtrOmY-XtGkDTo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第37至39行和 Gordon arXiv:2609.10916v1 第2页定理1支持任意正阶的近线性上界。调整指数常数可以吸收换底及有限多阶，一阶的上界为一点，由一个点满足。固定 optimized_sequence 的指数损失依赖 ε，它的形式和强度有别于这里的平方根对数。 逐项比较提交的 Lean 正文及英文和中文稿，检查图的表示、点集量词和各条边的几何要求。",
+  "source_digest": "f1873228169ae6df9e5e25d859901c6f058605a6897f8c600b823a728d75c81c",
+  "target_id": "proposition"
+}
