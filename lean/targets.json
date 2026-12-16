@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-162240-84EA-AlmostLinearUniversalSetsForPlanarGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "1bde9ba07b3dc23310bd1773b4db213bb3030d8410e53520d5553bd32b60ce1e",
+      "source": {
+        "revision": "c4737e4f57dbff73d086027d7b180864b989c0c3",
+        "path": "README.md",
+        "sha256": "f1873228169ae6df9e5e25d859901c6f058605a6897f8c600b823a728d75c81c",
+        "authors": [
+          "Taylor Gordon"
+        ],
+        "locator": "Problem 45, Partial results, layered interval bound",
+        "prior_credit": "Taylor Gordon proves this bound by representing ordered forests with layered intervals and applying the superpattern reduction."
+      },
+      "reading": {
+        "en": {
+          "statement": "There is a real $C>0$ such that every integer $n\\ge1$ has a universal set of size at most $n\\exp(C\\sqrt{\\log n})$.",
+          "title": "Almost linear universal sets for planar graphs",
+          "value": "The explicit error term controls how rapidly the exponent approaches one."
+        },
+        "zh": {
+          "statement": "存在实数 $C>0$，使每个整数 $n\\ge1$ 都有对该阶通用的点集，大小至多为 $n\\exp(C\\sqrt{\\log n})$。",
+          "title": "平面图的近线性通用点集",
+          "value": "显式误差项给出了指数趋近于一的速度。"
+        }
+      }
+    }
+  }
 }
