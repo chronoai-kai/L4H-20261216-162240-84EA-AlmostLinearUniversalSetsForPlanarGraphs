@@ -10,4 +10,12 @@ Run `lean --trust=0 -DwarningAsError=true research/ordered-interval-packing/Orde
 
 The argument formalizes Lemma 3 of Gordon's paper. The remaining tree and forest construction and the geometric embedding are separate steps of the source proof. [Gordon's fixed edition](https://arxiv.org/pdf/2609.10916v1)
 
+## Counting the interval family
+
+The layer for subtree size $i$ uses spacing $2^{\lceil\log_2 i\rceil}$. For every full dyadic block from $2^k+1$ through $2^{k+1}$, the number of positive center indices summed across its layers is at most $W$. Layer one contributes $2W$. Including center zero in every layer gives the bound $n+W(2+\lceil\log_2 n\rceil)$ for the number of distinct intervals. This argument works even when $W$ is not divisible by all layer spacings.
+
+`GordonIntervals.interval_mem_of_grid` verifies that any center in the allowed range and divisible by its layer spacing produces an interval in the finite family. In the five-layer example with $W=13$, the layer counts are $27,14,7,7,4$, for a total of $59$ and an upper bound of $70$.
+
+Run `lean --trust=0 -DwarningAsError=true research/ordered-interval-packing/IntervalCount.lean` in the pinned topic environment. This formalizes the interval count in Section 5 of Gordon’s paper. The bound on the family is available for use once the ordered-forest representations have been constructed. [Gordon’s fixed edition](https://arxiv.org/pdf/2609.10916v1)
+
 The original Lean proof and explanation are offered under CC BY 4.0.
